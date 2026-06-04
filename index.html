@@ -3,370 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Purple Todo List</title>
+  <title>Keeper of the Lost Cities Fan Haven</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #1a0f2f;
-      --panel: rgba(38, 11, 70, 0.95);
-      --panel-strong: #2f1248;
-      --line: rgba(255, 255, 255, 0.12);
-      --text: #f8f4ff;
-      --muted: #c9b9ff;
-      --accent: #9f63ff;
-      --accent-strong: #c48cff;
-      --danger: #ff5b9c;
-      --shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bg: #0b0218;
+      --panel: rgba(32, 12, 63, 0.9);
+      --panel-strong: rgba(59, 17, 102, 0.96);
+      --text: #f5f1ff;
+      --muted: #b9a8ff;
+      --accent: #8d5dff;
+      --accent-soft: #c19cff;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 24px 70px rgba(0,0,0,0.4);
+      font-family: "Inter", "Segoe UI", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: radial-gradient(circle at top, rgba(141,93,255,0.18), transparent 28%), radial-gradient(circle at 20% 20%, rgba(255,255,255,0.07), transparent 25%), linear-gradient(180deg, #12062b 0%, #07030f 100%); color: var(--text); }
+    body { display: flex; justify-content: center; padding: 24px; }
 
-    html, body {
-      min-height: 100%;
-      margin: 0;
-      background: radial-gradient(circle at top, rgba(159, 99, 255, 0.25), transparent 30%),
-                  radial-gradient(circle at bottom right, rgba(95, 58, 195, 0.18), transparent 24%),
-                  var(--bg);
-      color: var(--text);
-    }
+    .page { width: min(100%, 1000px); display: grid; gap: 28px; }
+    .hero { padding: 32px; border-radius: 36px; background: linear-gradient(145deg, rgba(44,14,101,0.96), rgba(20,6,46,0.95)); box-shadow: var(--shadow); border: 1px solid var(--border); backdrop-filter: blur(10px); position: relative; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at top right, rgba(255,255,255,0.14), transparent 22%), radial-gradient(circle at bottom left, rgba(141,93,255,0.16), transparent 20%); pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: 0.04em; }
+    .hero p { margin: 0; max-width: 720px; line-height: 1.7; color: var(--muted); }
 
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
+    .grid { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { background: var(--panel); border-radius: 28px; padding: 24px; border: 1px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(10px); }
+    .card h2 { margin-top: 0; margin-bottom: 16px; font-size: 1.45rem; }
+    .card p, .card li { line-height: 1.7; color: var(--muted); }
+    .card ul { padding-left: 18px; margin: 0; }
 
-    .app-shell {
-      width: min(100%, 520px);
-      padding: 28px;
-      border-radius: 32px;
-      background: linear-gradient(180deg, rgba(40, 17, 84, 0.96), rgba(25, 10, 45, 0.9));
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255,255,255,0.06);
-      backdrop-filter: blur(14px);
-    }
+    .plot-section { display: grid; gap: 16px; }
 
-    .topbar {
-      margin: 0 0 22px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-    }
+    .chat-panel { display: grid; gap: 16px; }
+    .chat-window { min-height: 260px; max-height: 420px; overflow-y: auto; padding: 16px; background: rgba(255,255,255,0.03); border-radius: 24px; border: 1px solid rgba(255,255,255,0.08); }
+    .message { display: grid; gap: 8px; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
+    .message strong { color: var(--text); }
+    .message small { color: #b9a8ff; }
 
-    .topbar h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
-      letter-spacing: 0.02em;
-    }
+    .chat-form { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+    .chat-form input { width: 100%; min-height: 52px; padding: 0 18px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--text); outline: none; transition: border-color 180ms ease; }
+    .chat-form input:focus { border-color: rgba(141,93,255,0.7); }
+    .chat-form button { border: none; border-radius: 18px; background: linear-gradient(135deg, var(--accent), var(--accent-soft)); color: white; font-weight: 700; cursor: pointer; transition: transform 160ms ease; }
+    .chat-form button:hover { transform: translateY(-1px); }
 
-    .topbar p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.6;
-    }
+    .credits { text-align: center; color: rgba(255,255,255,0.52); font-size: 0.95rem; }
 
-    .todo-card {
-      display: grid;
-      gap: 18px;
-    }
+    .cover-style { display: grid; gap: 14px; }
 
-    form {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 12px;
-    }
 
-    input {
-      width: 100%;
-      min-height: 52px;
-      padding: 0 18px;
-      border-radius: 18px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.04);
-      color: var(--text);
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
-    }
+    .plot-grid { display: grid; gap: 16px; }
+    .plot-grid > div { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; padding: 18px; }
 
-    input:focus {
-      border-color: rgba(159, 99, 255, 0.7);
-      background: rgba(255,255,255,0.08);
-      transform: translateY(-1px);
-    }
+    .plot-grid h3 { margin-top: 0; color: var(--text); }
 
-    button {
-      min-width: 110px;
-      border: none;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-      color: #fff;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      transition: transform 160ms ease, filter 160ms ease;
-      box-shadow: 0 14px 30px rgba(111, 68, 255, 0.22);
-    }
 
-    button:hover {
-      transform: translateY(-1px);
-      filter: brightness(1.05);
-    }
+    .glow-tag { display: inline-flex; gap: 10px; align-items: center; padding: 8px 14px; border-radius: 999px; background: rgba(141,93,255,0.18); border: 1px solid rgba(141,93,255,0.35); color: var(--accent); font-weight: 600; }
 
-    .todo-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      gap: 14px;
-    }
+    .highlight { color: #ffe5fd; }
 
-    .todo-item {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 14px;
-      padding: 18px;
-      border-radius: 24px;
-      background: var(--panel);
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.02);
-      transform-origin: center;
-      animation: fadeInUp 300ms ease both;
-    }
 
-    .todo-item.completed {
-      opacity: 0.78;
-      filter: grayscale(0.2);
-    }
-
-    .todo-check {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.14);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
-    }
-
-    .todo-check:hover {
-      transform: scale(1.03);
-      border-color: rgba(159,99,255,0.45);
-    }
-
-    .todo-check svg {
-      width: 18px;
-      height: 18px;
-      color: transparent;
-      transition: color 180ms ease;
-    }
-
-    .todo-item.completed .todo-check {
-      background: linear-gradient(135deg, rgba(159,99,255,0.16), rgba(196,140,255,0.18));
-      border-color: rgba(159,99,255,0.6);
-    }
-
-    .todo-item.completed .todo-check svg {
-      color: var(--accent);
-    }
-
-    .todo-text {
-      margin: 0;
-      color: var(--text);
-      line-height: 1.5;
-      word-break: break-word;
-      transition: color 180ms ease;
-    }
-
-    .todo-item.completed .todo-text {
-      text-decoration: line-through;
-      color: rgba(255,255,255,0.6);
-    }
-
-    .delete-button {
-      width: 42px;
-      height: 42px;
-      border: none;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.05);
-      color: var(--muted);
-      cursor: pointer;
-      transition: background 150ms ease, transform 150ms ease, color 150ms ease;
-    }
-
-    .delete-button:hover {
-      transform: scale(1.05);
-      background: rgba(255, 91, 156, 0.18);
-      color: var(--danger);
-    }
-
-    .empty-state {
-      color: var(--muted);
-      text-align: center;
-      margin: 0;
-      padding: 22px 0;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.03);
-      border: 1px dashed rgba(255,255,255,0.1);
-    }
-
-    .footer {
-      margin-top: 20px;
-      text-align: center;
-      color: rgba(255,255,255,0.56);
-      font-size: 0.92rem;
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @media (max-width: 520px) {
-      body {
-        padding: 16px;
-      }
-
-      .app-shell {
-        padding: 22px;
-      }
-
-      form {
-        grid-template-columns: 1fr;
-      }
-
-      button {
-        width: 100%;
-      }
-    }
+    @media (max-width: 830px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { body { padding: 14px; } .hero { padding: 24px; } .card { padding: 20px; } .chat-form { grid-template-columns: 1fr; } .chat-form button { width: 100%; } }
   </style>
 </head>
 <body>
-  <main class="app-shell" aria-label="Todo list app">
-    <section class="topbar">
-      <h1>Task Vault</h1>
-      <p>Track your tasks in a dark purple theme with smooth animations.</p>
+  <main class="page">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="glow-tag">Keeper of the Lost Cities Fan Haven</span>
+        <h1>Step Into the Hidden World of Telaria</h1>
+        <p>Celebrate Shannon Messenger's enchanting series with a magical website inspired by cover art tones, lost city shimmer, and mysterious lights. Share theories, discuss plot mysteries, and connect with fellow fans.</p>
+      </div>
     </section>
 
-    <section class="todo-card">
-      <form id="todo-form">
-        <input id="todo-input" type="text" placeholder="Add a new task..." aria-label="New task" />
-        <button type="submit">Add</button>
-      </form>
+    <section class="grid">
+      <article class="card cover-style">
+        <h2>Cover-Inspired Theme</h2>
+        <p>The website combines deep indigo, violet sparkle, and glowing accents to evoke the emotive covers of <em>Keeper of the Lost Cities</em>. Floating stars, shadowy silhouettes, and crystalline layers create a subtle fantastical feel.</p>
+        <ul>
+          <li><strong>Dark magical palette</strong> drawn from book jackets</li>
+          <li><strong>Soft glowing elements</strong> that feel like hidden magic</li>
+          <li><strong>Sleek, mobile-first layout</strong> for fans on every device</li>
+        </ul>
+      </article>
 
-      <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
-
-      <p id="empty-state" class="empty-state">Nothing here yet — add your first task.</p>
+      <article class="card chat-panel">
+        <h2>Fan Chat</h2>
+        <div id="chatWindow" class="chat-window" aria-label="Fan chat window"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Write a chat message..." aria-label="Chat message" />
+          <button type="submit">Send</button>
+        </form>
+      </article>
     </section>
 
-    <p class="footer">Tap a circle to complete, or remove tasks when you're done.</p>
+    <section class="card plot-section">
+      <h2>Plot Explanations</h2>
+      <div class="plot-grid">
+        <div>
+          <h3>The Main Journey</h3>
+          <p>Follow Sophie Foster, a girl who discovers she's not human but a telepath from the hidden city of the Lost Cities. Across the books, she learns to control powerful abilities while uncovering dangerous secrets and protecting both worlds.</p>
+        </div>
+        <div>
+          <h3>Major Themes</h3>
+          <p>The series explores friendship, identity, loyalty, and the cost of truth. The Lost Cities sit atop a fragile peace, and every new ally brings Sophie closer to uncovering why she is so important to the mysterious world of elves.</p>
+        </div>
+        <div>
+          <h3>Fan-Favorite Mysteries</h3>
+          <p>Sophie’s hidden past, the role of the enigmatic black swan, and the meaning behind the powerful gift called the <span class="highlight">Black Swan</span> keep fans guessing. The journey reveals allies, betrayals, and the fate of the Lost Cities.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Why Fans Love It</h2>
+        <p>The story blends urgent adventure with deep emotional bonds, creating a world fans love exploring again and again. The Lost Cities are rich with magic, hidden lore, and characters who grow in surprising ways.</p>
+      </article>
+
+      <article class="card">
+        <h2>How to Use This Site</h2>
+        <ul>
+          <li>Read the plot summaries to catch up or refresh your memory.</li>
+          <li>Use the chat to exchange theories, favorite moments, and cover art interpretations.</li>
+          <li>Return often to keep the magical conversation alive.</li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="credits">This single-page fan site is inspired by Shannon Messenger's beloved fantasy series and built for fans to share magic, mystery, and story insight.</p>
   </main>
 
   <script>
-    const form = document.getElementById('todo-form');
-    const input = document.getElementById('todo-input');
-    const list = document.getElementById('todo-list');
-    const emptyState = document.getElementById('empty-state');
-    const storageKey = 'purpleTodoList.tasks';
+    const chatWindow = document.getElementById('chatWindow');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
 
-    let tasks = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    const starterMessages = [
+      { user: 'Ari', text: 'I love how Sophie grows in every book. The covers feel like portals!' },
+      { user: 'Nash', text: 'The lanterns on the covers always make me think of hidden cities lighting up.' },
+      { user: 'Keefe', text: 'Does anyone else think the Black Swan will reveal more secrets in the next book?' }
+    ];
 
-    function saveTasks() {
-      localStorage.setItem(storageKey, JSON.stringify(tasks));
+    let messages = JSON.parse(localStorage.getItem('keeperChat') || 'null') || starterMessages;
+
+    function renderChat() {
+      chatWindow.innerHTML = messages.map(msg => `
+        <div class="message">
+          <strong>${msg.user}</strong>
+          <p>${msg.text}</p>
+          <small>${msg.time || ''}</small>
+        </div>
+      `).join('');
+      chatWindow.scrollTop = chatWindow.scrollHeight;
     }
 
-    function updateEmptyState() {
-      emptyState.style.display = tasks.length ? 'none' : 'block';
+    function saveChat() {
+      localStorage.setItem('keeperChat', JSON.stringify(messages));
     }
 
-    function createTaskElement(task) {
-      const item = document.createElement('li');
-      item.className = 'todo-item' + (task.completed ? ' completed' : '');
-      item.dataset.id = task.id;
-
-      const check = document.createElement('button');
-      check.type = 'button';
-      check.className = 'todo-check';
-      check.setAttribute('aria-label', task.completed ? 'Mark incomplete' : 'Mark complete');
-      check.innerHTML = `
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      `;
-
-      const text = document.createElement('p');
-      text.className = 'todo-text';
-      text.textContent = task.text;
-
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.className = 'delete-button';
-      remove.setAttribute('aria-label', 'Delete task');
-      remove.textContent = '✕';
-
-      check.addEventListener('click', () => toggleTask(task.id));
-      remove.addEventListener('click', () => deleteTask(task.id));
-
-      item.append(check, text, remove);
-      return item;
+    function addChatMessage(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      messages.push({ user: 'Fan', text: trimmed, time });
+      if (messages.length > 40) messages.shift();
+      saveChat();
+      renderChat();
     }
 
-    function renderTasks() {
-      list.innerHTML = '';
-      tasks.forEach(task => list.appendChild(createTaskElement(task)));
-      updateEmptyState();
-    }
-
-    function addTask(text) {
-      if (!text.trim()) return;
-      const newTask = {
-        id: Date.now().toString(),
-        text: text.trim(),
-        completed: false,
-      };
-      tasks = [newTask, ...tasks];
-      saveTasks();
-      renderTasks();
-      input.value = '';
-      input.focus();
-    }
-
-    function toggleTask(id) {
-      tasks = tasks.map(task => task.id === id ? { ...task, completed: !task.completed } : task);
-      saveTasks();
-      renderTasks();
-    }
-
-    function deleteTask(id) {
-      tasks = tasks.filter(task => task.id !== id);
-      saveTasks();
-      renderTasks();
-    }
-
-    form.addEventListener('submit', event => {
+    chatForm.addEventListener('submit', event => {
       event.preventDefault();
-      addTask(input.value);
+      addChatMessage(chatInput.value);
+      chatInput.value = '';
+      chatInput.focus();
     });
 
-    input.addEventListener('keydown', event => {
-      if (event.key === 'Enter' && input.value.trim()) {
-        event.preventDefault();
-        addTask(input.value);
-      }
-    });
-
-    renderTasks();
+    renderChat();
   </script>
 </body>
 </html>
