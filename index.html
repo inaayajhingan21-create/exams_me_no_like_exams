@@ -3,139 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keeper of the Lost Cities Fan Haven</title>
+  <title>NBA Fan Hub</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b0218;
-      --panel: rgba(32, 12, 63, 0.9);
-      --panel-strong: rgba(59, 17, 102, 0.96);
-      --text: #f5f1ff;
-      --muted: #b9a8ff;
-      --accent: #8d5dff;
-      --accent-soft: #c19cff;
+      --bg: #070b18;
+      --surface: rgba(10, 16, 33, 0.94);
+      --surface-strong: rgba(20, 30, 62, 0.95);
+      --text: #f6f7fb;
+      --muted: #a7b6d9;
+      --accent: #f05a24;
+      --accent-soft: #ff8d3c;
       --border: rgba(255,255,255,0.12);
-      --shadow: 0 24px 70px rgba(0,0,0,0.4);
+      --shadow: 0 30px 80px rgba(0,0,0,0.35);
       font-family: "Inter", "Segoe UI", sans-serif;
     }
 
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: radial-gradient(circle at top, rgba(141,93,255,0.18), transparent 28%), radial-gradient(circle at 20% 20%, rgba(255,255,255,0.07), transparent 25%), linear-gradient(180deg, #12062b 0%, #07030f 100%); color: var(--text); }
+    html, body { margin: 0; min-height: 100%; background: radial-gradient(circle at top, rgba(240,90,36,0.15), transparent 28%), linear-gradient(180deg, #020512 0%, #070b18 100%); color: var(--text); }
     body { display: flex; justify-content: center; padding: 24px; }
 
-    .page { width: min(100%, 1000px); display: grid; gap: 28px; }
-    .hero { padding: 32px; border-radius: 36px; background: linear-gradient(145deg, rgba(44,14,101,0.96), rgba(20,6,46,0.95)); box-shadow: var(--shadow); border: 1px solid var(--border); backdrop-filter: blur(10px); position: relative; overflow: hidden; }
-    .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at top right, rgba(255,255,255,0.14), transparent 22%), radial-gradient(circle at bottom left, rgba(141,93,255,0.16), transparent 20%); pointer-events: none; }
+    .container { width: min(100%, 1080px); display: grid; gap: 26px; }
+
+    .hero { position: relative; padding: 32px; border-radius: 34px; background: linear-gradient(180deg, rgba(15, 25, 52, 0.96), rgba(6, 10, 24, 0.9)); border: 1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow); overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at top left, rgba(240,90,36,0.18), transparent 25%), radial-gradient(circle at bottom right, rgba(255,255,255,0.08), transparent 18%); pointer-events: none; }
     .hero-content { position: relative; z-index: 1; }
-    .hero h1 { margin: 0 0 10px; font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: 0.04em; }
-    .hero p { margin: 0; max-width: 720px; line-height: 1.7; color: var(--muted); }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: 0.02em; }
+    .hero p { margin: 0; max-width: 760px; color: var(--muted); line-height: 1.75; }
 
     .grid { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .card { background: var(--panel); border-radius: 28px; padding: 24px; border: 1px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(10px); }
-    .card h2 { margin-top: 0; margin-bottom: 16px; font-size: 1.45rem; }
-    .card p, .card li { line-height: 1.7; color: var(--muted); }
+    .card { background: var(--surface); border-radius: 28px; padding: 24px; border: 1px solid var(--border); box-shadow: var(--shadow); backdrop-filter: blur(12px); }
+    .card h2 { margin-top: 0; margin-bottom: 14px; font-size: 1.45rem; }
+    .card p, .card li { line-height: 1.75; color: var(--muted); }
     .card ul { padding-left: 18px; margin: 0; }
 
-    .plot-section { display: grid; gap: 16px; }
+    .news-list { display: grid; gap: 16px; }
+    .news-item { padding: 18px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); }
+    .news-item h3 { margin: 0 0 8px; color: var(--text); font-size: 1.1rem; }
+    .news-item p { margin: 0; }
 
-    .chat-panel { display: grid; gap: 16px; }
-    .chat-window { min-height: 260px; max-height: 420px; overflow-y: auto; padding: 16px; background: rgba(255,255,255,0.03); border-radius: 24px; border: 1px solid rgba(255,255,255,0.08); }
-    .message { display: grid; gap: 8px; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); }
+    .chat-panel { display: grid; gap: 18px; }
+    .chat-window { min-height: 280px; max-height: 480px; overflow-y: auto; padding: 18px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; }
+    .message { display: grid; gap: 6px; padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
     .message strong { color: var(--text); }
-    .message small { color: #b9a8ff; }
+    .message small { color: #d5d9ee; }
 
     .chat-form { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
-    .chat-form input { width: 100%; min-height: 52px; padding: 0 18px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: var(--text); outline: none; transition: border-color 180ms ease; }
-    .chat-form input:focus { border-color: rgba(141,93,255,0.7); }
-    .chat-form button { border: none; border-radius: 18px; background: linear-gradient(135deg, var(--accent), var(--accent-soft)); color: white; font-weight: 700; cursor: pointer; transition: transform 160ms ease; }
+    .chat-form input { width: 100%; min-height: 52px; padding: 0 18px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: var(--text); outline: none; transition: border-color 180ms ease; }
+    .chat-form input:focus { border-color: rgba(240,90,36,0.72); }
+    .chat-form button { border: none; border-radius: 18px; padding: 0 24px; min-width: 120px; background: linear-gradient(135deg, var(--accent), var(--accent-soft)); color: white; font-weight: 700; cursor: pointer; transition: transform 160ms ease; }
     .chat-form button:hover { transform: translateY(-1px); }
 
-    .credits { text-align: center; color: rgba(255,255,255,0.52); font-size: 0.95rem; }
+    .summary-grid { display: grid; gap: 16px; }
+    .summary-card { display: grid; gap: 12px; padding: 20px; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); }
+    .summary-card h3 { margin: 0; color: var(--text); }
 
-    .cover-style { display: grid; gap: 14px; }
+    .badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: rgba(240,90,36,0.15); border: 1px solid rgba(240,90,36,0.28); color: var(--accent); font-weight: 700; }
+    .footer { text-align: center; color: rgba(255,255,255,0.55); font-size: 0.95rem; }
 
-
-    .plot-grid { display: grid; gap: 16px; }
-    .plot-grid > div { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; padding: 18px; }
-
-    .plot-grid h3 { margin-top: 0; color: var(--text); }
-
-
-    .glow-tag { display: inline-flex; gap: 10px; align-items: center; padding: 8px 14px; border-radius: 999px; background: rgba(141,93,255,0.18); border: 1px solid rgba(141,93,255,0.35); color: var(--accent); font-weight: 600; }
-
-    .highlight { color: #ffe5fd; }
-
-
-    @media (max-width: 830px) { .grid { grid-template-columns: 1fr; } }
-    @media (max-width: 620px) { body { padding: 14px; } .hero { padding: 24px; } .card { padding: 20px; } .chat-form { grid-template-columns: 1fr; } .chat-form button { width: 100%; } }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { body { padding: 16px; } .hero { padding: 24px; } .card { padding: 20px; } .chat-form { grid-template-columns: 1fr; } .chat-form button { width: 100%; } }
   </style>
 </head>
 <body>
-  <main class="page">
+  <main class="container">
     <section class="hero">
       <div class="hero-content">
-        <span class="glow-tag">Keeper of the Lost Cities Fan Haven</span>
-        <h1>Step Into the Hidden World of Telaria</h1>
-        <p>Celebrate Shannon Messenger's enchanting series with a magical website inspired by cover art tones, lost city shimmer, and mysterious lights. Share theories, discuss plot mysteries, and connect with fellow fans.</p>
+        <span class="badge">NBA Fan Hub</span>
+        <h1>Connect, chat, and follow the NBA season live</h1>
+        <p>Welcome to a single-page basketball community where fans can share court talk, review the latest season action, and connect over stories from around the league.</p>
       </div>
     </section>
 
     <section class="grid">
-      <article class="card cover-style">
-        <h2>Cover-Inspired Theme</h2>
-        <p>The website combines deep indigo, violet sparkle, and glowing accents to evoke the emotive covers of <em>Keeper of the Lost Cities</em>. Floating stars, shadowy silhouettes, and crystalline layers create a subtle fantastical feel.</p>
-        <ul>
-          <li><strong>Dark magical palette</strong> drawn from book jackets</li>
-          <li><strong>Soft glowing elements</strong> that feel like hidden magic</li>
-          <li><strong>Sleek, mobile-first layout</strong> for fans on every device</li>
-        </ul>
+      <article class="card">
+        <h2>Season Analysis</h2>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h3>Standout Teams</h3>
+            <p>Top teams are showing strong offense and defense. Watch the Bucks, Nuggets, and Celtics as they battle for conference dominance while young contenders like the Thunder keep pushing the pace.</p>
+          </div>
+          <div class="summary-card">
+            <h3>Key Players</h3>
+            <p>The MVP race is heating up around dynamic stars. Keep an eye on scoring runs from Luka Doncic, Steph Curry, and Giannis Antetokounmpo — plus the emergence of new playmakers in the west.</p>
+          </div>
+          <div class="summary-card">
+            <h3>Storylines</h3>
+            <p>Injury returns, coaching adjustments, and rookie surges are reshaping playoff projections. Fans are talking about which teams have the depth to survive the final stretch.</p>
+          </div>
+        </div>
       </article>
 
       <article class="card chat-panel">
         <h2>Fan Chat</h2>
-        <div id="chatWindow" class="chat-window" aria-label="Fan chat window"></div>
+        <div id="chatWindow" class="chat-window" aria-label="NBA fan chat"></div>
         <form id="chatForm" class="chat-form">
-          <input id="chatInput" type="text" placeholder="Write a chat message..." aria-label="Chat message" />
+          <input id="chatInput" type="text" placeholder="Share your take on the season..." aria-label="Chat message" />
           <button type="submit">Send</button>
         </form>
       </article>
     </section>
 
-    <section class="card plot-section">
-      <h2>Plot Explanations</h2>
-      <div class="plot-grid">
-        <div>
-          <h3>The Main Journey</h3>
-          <p>Follow Sophie Foster, a girl who discovers she's not human but a telepath from the hidden city of the Lost Cities. Across the books, she learns to control powerful abilities while uncovering dangerous secrets and protecting both worlds.</p>
-        </div>
-        <div>
-          <h3>Major Themes</h3>
-          <p>The series explores friendship, identity, loyalty, and the cost of truth. The Lost Cities sit atop a fragile peace, and every new ally brings Sophie closer to uncovering why she is so important to the mysterious world of elves.</p>
-        </div>
-        <div>
-          <h3>Fan-Favorite Mysteries</h3>
-          <p>Sophie’s hidden past, the role of the enigmatic black swan, and the meaning behind the powerful gift called the <span class="highlight">Black Swan</span> keep fans guessing. The journey reveals allies, betrayals, and the fate of the Lost Cities.</p>
-        </div>
+    <section class="card">
+      <h2>Latest NBA News</h2>
+      <div class="news-list">
+        <article class="news-item">
+          <h3>Defensive surges reshape Eastern title race</h3>
+          <p>Central defenses are tightening up, and teams with improved interior protection are climbing in the standings. The battle for seeding is now as much about stops as it is about scoring.</p>
+        </article>
+        <article class="news-item">
+          <h3>Rising rookies making immediate impact</h3>
+          <p>Fresh talent is already changing rotations. Rookies with quick playmaking and scoring punch are forcing coaches to rethink lineups and opening new offensive looks.</p>
+        </article>
+        <article class="news-item">
+          <h3>Trade chatter heats up before deadline</h3>
+          <p>Trade rumors are swirling around potential championship-caliber moves. Fans are debating which teams will trade future assets for immediate help in the playoff push.</p>
+        </article>
       </div>
     </section>
 
     <section class="grid">
       <article class="card">
-        <h2>Why Fans Love It</h2>
-        <p>The story blends urgent adventure with deep emotional bonds, creating a world fans love exploring again and again. The Lost Cities are rich with magic, hidden lore, and characters who grow in surprising ways.</p>
+        <h2>How to Use This Page</h2>
+        <ul>
+          <li>Read the latest news and season notes to stay in the loop.</li>
+          <li>Use the chat area to discuss lineups, predictions, and standout games.</li>
+          <li>Return often — the NBA story evolves weekly.</li>
+        </ul>
       </article>
 
       <article class="card">
-        <h2>How to Use This Site</h2>
-        <ul>
-          <li>Read the plot summaries to catch up or refresh your memory.</li>
-          <li>Use the chat to exchange theories, favorite moments, and cover art interpretations.</li>
-          <li>Return often to keep the magical conversation alive.</li>
-        </ul>
+        <h2>Why NBA Fans Love It</h2>
+        <p>The page gives fans a fast, immersive way to connect around current season momentum. With a basketball-inspired design and easy mobile use, it's built for passionate followers on the move.</p>
       </article>
     </section>
 
-    <p class="credits">This single-page fan site is inspired by Shannon Messenger's beloved fantasy series and built for fans to share magic, mystery, and story insight.</p>
+    <p class="footer">Built for fans who want quick access to NBA news, analysis, and chat all in one place.</p>
   </main>
 
   <script>
@@ -144,12 +147,12 @@
     const chatInput = document.getElementById('chatInput');
 
     const starterMessages = [
-      { user: 'Ari', text: 'I love how Sophie grows in every book. The covers feel like portals!' },
-      { user: 'Nash', text: 'The lanterns on the covers always make me think of hidden cities lighting up.' },
-      { user: 'Keefe', text: 'Does anyone else think the Black Swan will reveal more secrets in the next book?' }
+      { user: 'HoopsFan', text: 'Luka has been unstoppable this season. His step-back is crazy.' },
+      { user: 'CourtVision', text: 'I think the Celtics defense will decide the east, especially if Brown stays healthy.' },
+      { user: 'Roundball', text: 'Who do you think is the biggest sleeper for the playoffs?' }
     ];
 
-    let messages = JSON.parse(localStorage.getItem('keeperChat') || 'null') || starterMessages;
+    let messages = JSON.parse(localStorage.getItem('nbaFanChat') || 'null') || starterMessages;
 
     function renderChat() {
       chatWindow.innerHTML = messages.map(msg => `
@@ -163,10 +166,10 @@
     }
 
     function saveChat() {
-      localStorage.setItem('keeperChat', JSON.stringify(messages));
+      localStorage.setItem('nbaFanChat', JSON.stringify(messages));
     }
 
-    function addChatMessage(text) {
+    function addMessage(text) {
       const trimmed = text.trim();
       if (!trimmed) return;
       const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -178,7 +181,7 @@
 
     chatForm.addEventListener('submit', event => {
       event.preventDefault();
-      addChatMessage(chatInput.value);
+      addMessage(chatInput.value);
       chatInput.value = '';
       chatInput.focus();
     });
